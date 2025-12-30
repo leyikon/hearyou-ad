@@ -1,0 +1,15 @@
+{
+    "name": "hearyou-ad",
+    "version": "1.0.0",
+    "description": "VIP Upsell Ad Page",
+    "main": "index.js",
+    "scripts": {
+        "start": "serve public -l $PORT"
+    },
+    "dependencies": {
+        "serve": "^14.2.0"
+    },
+    "engines": {
+        "node": "20.x"
+    }
+}
