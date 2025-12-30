@@ -3,128 +3,44 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Upgrade to VIP</title>
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
+            --primary: #8b5cf6;
+            --primary-glow: #a78bfa;
             --accent: #f59e0b;
-            --bg: #0f172a;
-            --card-bg: #1e293b;
-            --text: #ffffff;
-            --text-secondary: #94a3b8;
+            --bg-dark: #0f172a;
+            --card-glass: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --success: #10b981;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        @keyframes drift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
-        .container {
-            width: 100%;
-            max-width: 480px;
-            padding: 20px;
-            box-sizing: border-box;
-            text-align: center;
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) skewX(-15deg);
+            }
+
+            100% {
+                transform: translateX(200%) skewX(-15deg);
+            }
         }
 
-        .ad-card {
-            background: linear-gradient(135deg, var(--card-bg), #0f172a);
-            border-radius: 24px;
-            padding: 30px 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .icon-container {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
-        }
-
-        .icon-container svg {
-            width: 40px;
-            height: 40px;
-            color: #fff;
-        }
-
-        h1 {
-            font-size: 24px;
-            margin: 0 0 10px;
-            background: linear-gradient(to right, #fff, #94a3b8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            color: var(--text-secondary);
-            font-size: 16px;
-            margin: 0 0 30px;
-            line-height: 1.5;
-        }
-
-        .features {
-            text-align: left;
-            margin-bottom: 30px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 15px;
-        }
-
-        .check-icon {
-            color: #4ade80;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 16px 32px;
-            border-radius: 16px;
-            font-size: 18px;
-            font-weight: bold;
-            width: 100%;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-        }
-
-        .cta-button:active {
-            transform: scale(0.98);
-        }
-
-        .close-button {
-            margin-top: 16px;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 14px;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        /* Animations */
         @keyframes float {
             0% {
                 transform: translateY(0px);
@@ -139,8 +55,230 @@
             }
         }
 
-        .icon-container {
-            animation: float 3s ease-in-out infinite;
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(139, 92, 246, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background: #0f172a;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(76, 29, 149, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.2) 0%, transparent 40%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 24px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Glassmorphism Card */
+        .ad-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 40px 28px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1),
+                inset 0 0 20px rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ambient light effect */
+        .ad-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 60%);
+            animation: drift 15s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Crown Icon Area */
+        .icon-wrapper {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .icon-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, transparent 70%);
+            filter: blur(10px);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .crown-icon {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 6 1-4.5 4L18 22l-6-3.5L6 22l1.5-9L3 9l6-1z"/></svg>') no-repeat center / contain;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" /></svg>') no-repeat center / contain;
+            filter: drop-shadow(0 4px 6px rgba(245, 158, 11, 0.5));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Using SVG directly for better control */
+        .svg-crown {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.4));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 0 12px;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-sub);
+            font-size: 16px;
+            margin: 0 0 36px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Features List */
+        .features {
+            text-align: left;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .check-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 14px;
+            flex-shrink: 0;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .check-circle svg {
+            color: var(--success);
+            width: 14px;
+            height: 14px;
+        }
+
+        /* CTA Button */
+        .cta-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            position: relative;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulse-glow 3s infinite;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%) skewX(-15deg);
+            animation: shine 3s infinite;
+        }
+
+        .cta-button:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px -5px rgba(124, 58, 237, 0.5);
+        }
+
+        .close-button {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 10px;
+            transition: color 0.2s;
+            opacity: 0.7;
+        }
+
+        .close-button:hover {
+            color: #fff;
+            opacity: 1;
         }
     </style>
 </head>
@@ -148,79 +286,94 @@
 <body>
     <div class="container">
         <div class="ad-card">
-            <div class="icon-container">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <path d="M16 10a4 4 0 0 1-8 0" />
-                </svg>
+            <div class="content-wrapper">
+                <div class="icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <!-- Premium Crown Icon -->
+                    <svg class="svg-crown" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="crownGrad" x1="0" y1="0" x2="24" y2="24">
+                                <stop offset="0%" stop-color="#fbbf24" />
+                                <stop offset="100%" stop-color="#d97706" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path
+                            d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V17H19V19Z"
+                            fill="url(#crownGrad)" filter="url(#glow)" />
+                    </svg>
+                </div>
+
+                <h1 id="title">Unlock Everything</h1>
+                <p id="desc">Remove ads and unleash the full power of HearYou Premium.</p>
+
+                <div class="features" id="featureList">
+                    <!-- Features -->
+                </div>
+
+                <div class="cta-wrapper">
+                    <button class="cta-button" onclick="upgrade()" id="cta">Start VIP Access</button>
+                </div>
+
+                <button class="close-button" onclick="closeAd()" id="close">Maybe later</button>
             </div>
-
-            <h1 id="title">Tired of Ads?</h1>
-            <p id="desc">Upgrade to VIP for an uninterrupted experience and unlock premium features.</p>
-
-            <div class="features" id="featureList">
-                <!-- Features injected by JS -->
-            </div>
-
-            <button class="cta-button" onclick="upgrade()" id="cta">Get VIP Access</button>
-            <button class="close-button" onclick="closeAd()" id="close">No thanks, maybe later</button>
         </div>
     </div>
 
     <script>
         const translations = {
             en: {
-                title: "Tired of Ads?",
-                desc: "Upgrade to VIP for an uninterrupted experience and exclusive features.",
-                cta: "Get VIP Access",
+                title: "Unlock Everything",
+                desc: "Remove ads and unleash the full power of HearYou Premium.",
+                cta: "Upgrade to VIP",
                 close: "No thanks, maybe later",
                 features: [
-                    "🚫 No Ads",
-                    "📅 Unlimited Subscriptions",
-                    "☁️ Cloud Sync & Backup",
-                    "📊 Advanced Analytics",
+                    "🚫 Remove All Ads",
+                    "♾️ Unlimited Subscriptions",
+                    "☁️ Cloud Data Backup",
+                    "📈 Advanced Insights",
                     "🎧 Priority Support"
                 ]
             },
             zh: {
-                title: "不想看广告？",
-                desc: "升级 VIP 会员，享受无广告体验，解锁所有高级功能。",
+                title: "解锁所有特权",
+                desc: "升级 VIP 尊享无广告体验，释放 HearYou 全部潜能。",
                 cta: "立即开通 VIP",
                 close: "暂不考虑",
                 features: [
-                    "🚫 去除所有广告",
-                    "📅 无限订阅数量",
-                    "☁️ 云端数据同步",
-                    "📊 高级统计分析",
-                    "🎧 优先专属客服"
+                    "🚫 移除所有广告",
+                    "♾️ 无限订阅数量",
+                    "☁️ 云端数据备份",
+                    "📈 高级统计分析",
+                    "🎧 专属客服通道"
                 ]
             },
             ja: {
-                title: "広告なしで快適に",
-                desc: "VIPにアップグレードして、広告なしの体験と限定機能をアンロックしましょう。",
-                cta: "VIPを入手",
+                title: "全てをアンロック",
+                desc: "広告を削除し、HearYou Premiumの全機能を解放しましょう。",
+                cta: "VIPにアップグレード",
                 close: "今はしない",
                 features: [
-                    "🚫 広告なし",
-                    "📅 サブスクリプション無制限",
-                    "☁️ クラウド同期・バックアップ",
-                    "📊 高度な分析機能",
+                    "🚫 全ての広告を削除",
+                    "♾️ 無制限のサブスクリプション",
+                    "☁️ クラウドバックアップ",
+                    "📈 高度なインサイト",
                     "🎧 優先サポート"
                 ]
             }
         };
 
         function getLanguage() {
-            // Get from URL param first
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
-            if (langParam && translations[langParam]) {
-                return langParam;
-            }
+            if (langParam && translations[langParam]) return langParam;
 
-            // Fallback to browser language
             const browserLang = navigator.language || navigator.userLanguage;
             if (browserLang.includes('zh')) return 'zh';
             if (browserLang.includes('ja')) return 'ja';
@@ -239,7 +392,9 @@
             const list = document.getElementById('featureList');
             list.innerHTML = t.features.map(f => `
                 <div class="feature-item">
-                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div class="check-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
                     <span>${f}</span>
                 </div>
             `).join('');
@@ -249,8 +404,7 @@
             if (window.ReactNativeWebView) {
                 window.ReactNativeWebView.postMessage('upgrade');
             } else {
-                console.log('Upgrade clicked (Web Mode)');
-                // Create deep link for testing if needed
+                console.log('Upgrade clicked');
                 window.location.href = 'hearyou://vip';
             }
         }
