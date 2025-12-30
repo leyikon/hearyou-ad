@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade to VIP</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #f59e0b;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #ffffff;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .ad-card {
+            background: linear-gradient(135deg, var(--card-bg), #0f172a);
+            border-radius: 24px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+        }
+
+        .icon-container svg {
+            width: 40px;
+            height: 40px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 10px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin: 0 0 30px;
+            line-height: 1.5;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .check-icon {
+            color: #4ade80;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .close-button {
+            margin-top: 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .icon-container {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="ad-card">
+            <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+            </div>
+
+            <h1 id="title">Tired of Ads?</h1>
+            <p id="desc">Upgrade to VIP for an uninterrupted experience and unlock premium features.</p>
+
+            <div class="features" id="featureList">
+                <!-- Features injected by JS -->
+            </div>
+
+            <button class="cta-button" onclick="upgrade()" id="cta">Get VIP Access</button>
+            <button class="close-button" onclick="closeAd()" id="close">No thanks, maybe later</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                title: "Tired of Ads?",
+                desc: "Upgrade to VIP for an uninterrupted experience and exclusive features.",
+                cta: "Get VIP Access",
+                close: "No thanks, maybe later",
+                features: [
+                    "🚫 No Ads",
+                    "📅 Unlimited Subscriptions",
+                    "☁️ Cloud Sync & Backup",
+                    "📊 Advanced Analytics",
+                    "🎧 Priority Support"
+                ]
+            },
+            zh: {
+                title: "不想看广告？",
+                desc: "升级 VIP 会员，享受无广告体验，解锁所有高级功能。",
+                cta: "立即开通 VIP",
+                close: "暂不考虑",
+                features: [
+                    "🚫 去除所有广告",
+                    "📅 无限订阅数量",
+                    "☁️ 云端数据同步",
+                    "📊 高级统计分析",
+                    "🎧 优先专属客服"
+                ]
+            },
+            ja: {
+                title: "広告なしで快適に",
+                desc: "VIPにアップグレードして、広告なしの体験と限定機能をアンロックしましょう。",
+                cta: "VIPを入手",
+                close: "今はしない",
+                features: [
+                    "🚫 広告なし",
+                    "📅 サブスクリプション無制限",
+                    "☁️ クラウド同期・バックアップ",
+                    "📊 高度な分析機能",
+                    "🎧 優先サポート"
+                ]
+            }
+        };
+
+        function getLanguage() {
+            // Get from URL param first
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+            if (langParam && translations[langParam]) {
+                return langParam;
+            }
+
+            // Fallback to browser language
+            const browserLang = navigator.language || navigator.userLanguage;
+            if (browserLang.includes('zh')) return 'zh';
+            if (browserLang.includes('ja')) return 'ja';
+            return 'en';
+        }
+
+        function render() {
+            const lang = getLanguage();
+            const t = translations[lang];
+
+            document.getElementById('title').innerText = t.title;
+            document.getElementById('desc').innerText = t.desc;
+            document.getElementById('cta').innerText = t.cta;
+            document.getElementById('close').innerText = t.close;
+
+            const list = document.getElementById('featureList');
+            list.innerHTML = t.features.map(f => `
+                <div class="feature-item">
+                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+        }
+
+        function upgrade() {
+            if (window.ReactNativeWebView) {
+                window.ReactNativeWebView.postMessage('upgrade');
+            } else {
+                console.log('Upgrade clicked (Web Mode)');
+                // Create deep link for testing if needed
+                window.location.href = 'hearyou://vip';
+            }
+        }
+
+        function closeAd() {
+            if (window.ReactNativeWebView) {
+                window.ReactNativeWebView.postMessage('close');
+            } else {
+                console.log('Close clicked');
+            }
+        }
+
+        render();
+    </script>
+</body>
+
+</html>
